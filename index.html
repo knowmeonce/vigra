@@ -7,7 +7,7 @@
 <style>
   :root{
     --bg:#ffffff;--bg2:#f7f7f5;--bg3:#f0efe9;
-    --text:#1a1a1a;--text2:#6b6b6b;--text3:#999;
+    --text:#1a1a1a;--text2:#6b6b6b;
     --border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.18);
     --green-bg:#EAF3DE;--green-text:#3B6D11;
     --amber-bg:#FAEEDA;--amber-text:#854F0B;
@@ -18,7 +18,7 @@
   @media(prefers-color-scheme:dark){
     :root{
       --bg:#1c1c1a;--bg2:#252523;--bg3:#2e2e2b;
-      --text:#f0efe9;--text2:#a0a09a;--text3:#666;
+      --text:#f0efe9;--text2:#a0a09a;
       --border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.18);
       --green-bg:#1a3a0e;--green-text:#9FE1CB;
       --amber-bg:#3a2a08;--amber-text:#FAC775;
@@ -29,35 +29,31 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--text);min-height:100vh}
   .topbar{background:var(--bg);border-bottom:0.5px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:52px;position:sticky;top:0;z-index:100}
-  .brand{font-size:18px;font-weight:600;color:var(--text);letter-spacing:-0.5px}
+  .brand{font-size:18px;font-weight:600;letter-spacing:-0.5px}
   .brand span{color:var(--teal)}
   .brand-sub{font-size:11px;color:var(--text2);margin-left:8px}
   .nav{display:flex;gap:4px}
-  .nav-btn{font-size:13px;padding:5px 14px;border-radius:20px;border:0.5px solid transparent;background:none;color:var(--text2);cursor:pointer;transition:all 0.15s}
-  .nav-btn:hover{background:var(--bg2)}
+  .nav-btn{font-size:13px;padding:5px 14px;border-radius:20px;border:0.5px solid transparent;background:none;color:var(--text2);cursor:pointer}
   .nav-btn.active{background:var(--text);color:var(--bg)}
   .main{max-width:760px;margin:0 auto;padding:1.5rem 1rem}
-  .page{display:none}
-  .page.active{display:block}
+  .page{display:none}.page.active{display:block}
   .card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:12px}
   .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
-  .fixture{font-size:15px;font-weight:600;color:var(--text)}
+  .fixture{font-size:15px;font-weight:600}
   .fixture-meta{font-size:12px;color:var(--text2);margin-top:3px}
   .badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;white-space:nowrap}
   .b-high{background:var(--green-bg);color:var(--green-text)}
   .b-med{background:var(--amber-bg);color:var(--amber-text)}
   .b-low{background:var(--red-bg);color:var(--red-text)}
   .b-skip{background:var(--bg2);color:var(--text2)}
-  .b-live{background:#E6F1FB;color:#185FA5}
   .sl{font-size:11px;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;font-weight:500}
   .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
   .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
   .cell{background:var(--bg2);border-radius:var(--radius);padding:8px;text-align:center}
-  .cell.win{background:var(--green-bg)}
-  .cell.win .cv{color:var(--green-text)}
+  .cell.win{background:var(--green-bg)}.cell.win .cv{color:var(--green-text)}
   .cn{font-size:11px;color:var(--text2);margin-bottom:3px}
-  .cv{font-size:17px;font-weight:600;color:var(--text)}
+  .cv{font-size:17px;font-weight:600}
   .ptags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
   .pt{font-size:11px;padding:3px 9px;border-radius:var(--radius)}
   .pt-p{background:var(--green-bg);color:var(--green-text)}
@@ -67,70 +63,58 @@
   .rec.primary{border-color:var(--teal);background:var(--teal-light)}
   .rec.primary .rm{color:var(--teal)}
   .rt{font-size:11px;color:var(--text2);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
-  .rm{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+  .rm{font-size:14px;font-weight:600;margin-bottom:3px}
   .rs{font-size:12px;color:var(--text2);line-height:1.5}
-  .div{height:0.5px;background:var(--border);margin:12px 0}
+  .div{height:.5px;background:var(--border);margin:12px 0}
   .sec{background:var(--bg2);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:12px}
-  .sec h3{font-size:14px;font-weight:600;color:var(--text);margin-bottom:12px}
+  .sec h3{font-size:14px;font-weight:600;margin-bottom:12px}
   .fg{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
   .fg label{font-size:11px;color:var(--text2);font-weight:500}
   .fg input,.fg select{font-size:13px;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);outline:none;width:100%}
   .fg input:focus,.fg select:focus{border-color:var(--teal)}
-  .cbrow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);margin-bottom:8px;cursor:pointer}
+  .cbrow{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px;cursor:pointer}
   .cbrow input{width:16px;height:16px;accent-color:var(--teal)}
-  .abtn{font-size:13px;padding:9px 24px;border-radius:var(--radius);border:none;background:var(--teal);color:#fff;cursor:pointer;font-weight:600;margin-top:6px;transition:opacity 0.15s}
+  .abtn{font-size:13px;padding:9px 24px;border-radius:var(--radius);border:none;background:var(--teal);color:#fff;cursor:pointer;font-weight:600;margin-top:6px}
   .abtn:hover{opacity:0.88}
   .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
   .stat{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:12px;text-align:center}
-  .stat-v{font-size:24px;font-weight:700;color:var(--text)}
+  .stat-v{font-size:24px;font-weight:700}
   .stat-l{font-size:11px;color:var(--text2);margin-top:3px}
-  .bt-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:0.5px solid var(--border)}
+  .bt-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:.5px solid var(--border)}
   .bt-row:last-child{border:none}
-  .bt-fix{color:var(--text);font-weight:500;font-size:13px}
+  .bt-fix{font-weight:500;font-size:13px}
   .bt-meta{color:var(--text2);font-size:11px;margin-top:2px}
   .bt-rec{color:var(--text2);font-size:12px;text-align:center;min-width:130px}
   .bt-res{font-size:13px;font-weight:600;min-width:40px;text-align:right}
-  .res-w{color:var(--green-text)}
-  .res-l{color:var(--red-text)}
-  .res-p{color:var(--amber-text)}
+  .res-w{color:var(--green-text)}.res-l{color:var(--red-text)}.res-p{color:var(--amber-text)}
   .prog-wrap{margin-bottom:12px}
   .prog-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
   .prog-track{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden}
-  .prog-fill{height:100%;border-radius:3px;transition:width 0.6s}
-  .pf-g{background:var(--teal)}
-  .pf-a{background:#EF9F27}
-  .pf-r{background:#E24B4A}
-  .how-block{margin-bottom:16px}
-  .how-block h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
-  .how-block p{font-size:13px;color:var(--text2);line-height:1.6}
-  .loading{text-align:center;padding:3rem 1rem;color:var(--text2)}
-  .loading-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin:0 3px;animation:pulse 1.2s ease-in-out infinite}
-  .loading-dot:nth-child(2){animation-delay:0.2s}
-  .loading-dot:nth-child(3){animation-delay:0.4s}
-  @keyframes pulse{0%,80%,100%{opacity:0.3;transform:scale(0.8)}40%{opacity:1;transform:scale(1)}}
-  .error-box{background:var(--red-bg);color:var(--red-text);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:12px;font-size:13px;line-height:1.6}
-  .api-bar{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:12px 1.25rem;margin-bottom:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .prog-fill{height:100%;border-radius:3px}
+  .pf-g{background:var(--teal)}.pf-a{background:#EF9F27}.pf-r{background:#E24B4A}
+  .loading{text-align:center;padding:3rem 1rem;color:var(--text2);font-size:14px}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin:0 3px;animation:pulse 1.2s ease-in-out infinite}
+  .dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+  @keyframes pulse{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+  .err{background:var(--red-bg);color:var(--red-text);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:12px;font-size:13px;line-height:1.6}
+  .api-bar{background:var(--bg);border:.5px solid var(--border);border-radius:var(--radius-lg);padding:12px 1.25rem;margin-bottom:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .api-bar label{font-size:12px;color:var(--text2);white-space:nowrap}
-  .api-bar input{flex:1;font-size:13px;padding:6px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg2);color:var(--text);outline:none;min-width:200px}
+  .api-bar input{flex:1;font-size:13px;padding:6px 10px;border-radius:var(--radius);border:.5px solid var(--border2);background:var(--bg2);color:var(--text);outline:none;min-width:180px}
   .api-bar input:focus{border-color:var(--teal)}
-  .league-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-  .league-pill{font-size:12px;padding:4px 12px;border-radius:20px;border:0.5px solid var(--border2);background:var(--bg);color:var(--text2);cursor:pointer;transition:all 0.15s}
-  .league-pill.active{background:var(--text);color:var(--bg)}
-  .source-tag{font-size:10px;padding:2px 7px;border-radius:10px;background:#E6F1FB;color:#185FA5;margin-left:6px;font-weight:500}
-  .source-tag.demo{background:var(--amber-bg);color:var(--amber-text)}
+  .ltag{font-size:10px;padding:2px 7px;border-radius:10px;margin-left:6px;font-weight:500}
+  .ltag-live{background:#E6F1FB;color:#185FA5}
+  .ltag-demo{background:var(--amber-bg);color:var(--amber-text)}
+  .how-block{margin-bottom:16px}
+  .how-block h4{font-size:13px;font-weight:600;margin-bottom:6px}
+  .how-block p{font-size:13px;color:var(--text2);line-height:1.6}
   @media(max-width:600px){
-    .topbar{padding:0 1rem}
-    .brand-sub{display:none}
-    .nav-btn{padding:5px 10px;font-size:12px}
-    .stat-grid{grid-template-columns:repeat(2,1fr)}
-    .g4{grid-template-columns:repeat(2,1fr)}
-    .main{padding:1rem 0.75rem}
-    .api-bar{flex-direction:column;align-items:stretch}
+    .brand-sub{display:none}.nav-btn{padding:5px 10px;font-size:12px}
+    .stat-grid{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(2,1fr)}
+    .main{padding:1rem .75rem}.api-bar{flex-direction:column;align-items:stretch}
   }
 </style>
 </head>
 <body>
-
 <div class="topbar">
   <div style="display:flex;align-items:baseline;gap:6px">
     <span class="brand">Vi<span>gra</span></span>
@@ -145,190 +129,143 @@
 </div>
 
 <div class="main">
-
-  <!-- GAMES PAGE -->
-  <div class="page active" id="p-games">
-    <div class="api-bar">
-      <label>OddsPapi API key</label>
-      <input type="password" id="api-key" placeholder="Enter your API key to load live odds"/>
-      <button class="abtn" style="margin:0;padding:7px 16px" onclick="loadLive()">Load live games</button>
-    </div>
-    <div class="league-bar" id="league-bar">
-      <span class="league-pill active" data-league="all" onclick="filterLeague(this)">All</span>
-      <span class="league-pill" data-league="soccer_scotland_premiership" onclick="filterLeague(this)">Scottish Prem</span>
-      <span class="league-pill" data-league="soccer_belgium_first_div" onclick="filterLeague(this)">Belgian Pro</span>
-      <span class="league-pill" data-league="soccer_netherlands" onclick="filterLeague(this)">Eredivisie</span>
-      <span class="league-pill" data-league="soccer_efl_champ" onclick="filterLeague(this)">Championship</span>
-      <span class="league-pill" data-league="soccer_france_ligue1" onclick="filterLeague(this)">Ligue 1</span>
-    </div>
-    <div id="feed"></div>
+<div class="page active" id="p-games">
+  <div class="api-bar">
+    <label>API key</label>
+    <input type="password" id="api-key" placeholder="OddsPapi API key"/>
+    <button class="abtn" style="margin:0;padding:7px 18px" onclick="loadLive()">Load live games</button>
   </div>
+  <div id="feed"></div>
+</div>
 
-  <!-- ANALYSE PAGE -->
-  <div class="page" id="p-analyse">
-    <div class="sec">
-      <h3>Fixture odds</h3>
-      <div class="g2">
-        <div class="fg"><label>Home team</label><input id="m-home" placeholder="e.g. Rangers"/></div>
-        <div class="fg"><label>Away team</label><input id="m-away" placeholder="e.g. Celtic"/></div>
-      </div>
-      <div class="g2">
-        <div class="fg"><label>Home win odds</label><input type="number" id="m-ho" placeholder="2.10" step="0.01"/></div>
-        <div class="fg"><label>Draw odds</label><input type="number" id="m-do" placeholder="3.40" step="0.01"/></div>
-      </div>
-      <div class="g2">
-        <div class="fg"><label>Away win odds</label><input type="number" id="m-ao" placeholder="3.20" step="0.01"/></div>
-        <div class="fg"><label>Over 2.5 odds</label><input type="number" id="m-oo" placeholder="1.85" step="0.01"/></div>
-      </div>
-      <div class="g2">
-        <div class="fg"><label>Under 2.5 odds</label><input type="number" id="m-uo" placeholder="2.00" step="0.01"/></div>
-        <div class="fg"><label>BTTS yes odds</label><input type="number" id="m-bo" placeholder="1.75" step="0.01"/></div>
-      </div>
+<div class="page" id="p-analyse">
+  <div class="sec"><h3>Fixture odds</h3>
+    <div class="g2">
+      <div class="fg"><label>Home team</label><input id="m-home" placeholder="e.g. Rangers"/></div>
+      <div class="fg"><label>Away team</label><input id="m-away" placeholder="e.g. Celtic"/></div>
     </div>
-    <div class="sec">
-      <h3>xG and form (last 5 games)</h3>
-      <div class="g2">
-        <div class="fg"><label>Home xG per game</label><input type="number" id="m-hxg" placeholder="1.6" step="0.1"/></div>
-        <div class="fg"><label>Away xG per game</label><input type="number" id="m-axg" placeholder="1.2" step="0.1"/></div>
-      </div>
-      <div class="g2">
-        <div class="fg"><label>Home xGA per game</label><input type="number" id="m-hxga" placeholder="1.1" step="0.1"/></div>
-        <div class="fg"><label>Away xGA per game</label><input type="number" id="m-axga" placeholder="1.4" step="0.1"/></div>
-      </div>
-      <div class="g2">
-        <div class="fg"><label>Home overall form (e.g. WWDLW)</label><input id="m-hform" placeholder="WWDLW" maxlength="5"/></div>
-        <div class="fg"><label>Away overall form</label><input id="m-aform" placeholder="WLLWD" maxlength="5"/></div>
-      </div>
-      <div class="g2">
-        <div class="fg"><label>Home form at home only</label><input id="m-hhform" placeholder="WDWWL" maxlength="5"/></div>
-        <div class="fg"><label>Away form away only</label><input id="m-aaform" placeholder="LWLLD" maxlength="5"/></div>
-      </div>
+    <div class="g2">
+      <div class="fg"><label>Home win odds</label><input type="number" id="m-ho" placeholder="2.10" step="0.01"/></div>
+      <div class="fg"><label>Draw odds</label><input type="number" id="m-do" placeholder="3.40" step="0.01"/></div>
     </div>
-    <div class="sec">
-      <h3>Head to head (last 5)</h3>
-      <div class="g2">
-        <div class="fg"><label>Home wins</label><input type="number" id="m-h2hw" placeholder="2" min="0" max="5"/></div>
-        <div class="fg"><label>Draws</label><input type="number" id="m-h2hd" placeholder="2" min="0" max="5"/></div>
-      </div>
-      <div class="g2">
-        <div class="fg"><label>Away wins</label><input type="number" id="m-h2ha" placeholder="1" min="0" max="5"/></div>
-        <div class="fg"><label>Avg goals in H2H</label><input type="number" id="m-h2hg" placeholder="2.4" step="0.1"/></div>
-      </div>
+    <div class="g2">
+      <div class="fg"><label>Away win odds</label><input type="number" id="m-ao" placeholder="3.20" step="0.01"/></div>
+      <div class="fg"><label>Over 2.5 odds</label><input type="number" id="m-oo" placeholder="1.85" step="0.01"/></div>
     </div>
-    <div class="sec">
-      <h3>Referee profile</h3>
-      <div class="g2">
-        <div class="fg"><label>Yellow cards per game</label><input type="number" id="m-ryc" placeholder="3.2" step="0.1"/></div>
-        <div class="fg"><label>Penalties per 10 games</label><input type="number" id="m-rpen" placeholder="1.4" step="0.1"/></div>
-      </div>
-      <div class="fg"><label>Foul tolerance</label>
-        <select id="m-rfoul">
-          <option value="low">Low — lets it flow</option>
-          <option value="med" selected>Medium</option>
-          <option value="high">High — whistle happy</option>
-        </select>
-      </div>
-    </div>
-    <div class="sec">
-      <h3>Context flags</h3>
-      <label class="cbrow"><input type="checkbox" id="f-mid"/> Away team played midweek (3 days rest or less)</label>
-      <label class="cbrow"><input type="checkbox" id="f-trav"/> Away team had long travel midweek</label>
-      <label class="cbrow"><input type="checkbox" id="f-motiv"/> Low motivation — league already settled</label>
-      <label class="cbrow"><input type="checkbox" id="f-hrun"/> Home team poor form at home specifically</label>
-      <label class="cbrow"><input type="checkbox" id="f-art"/> Artificial pitch</label>
-      <label class="cbrow"><input type="checkbox" id="f-wx"/> Bad weather forecast</label>
-      <label class="cbrow"><input type="checkbox" id="f-cup"/> Home team has cup final within 4 days</label>
-      <div class="g2" style="margin-top:10px">
-        <div class="fg"><label>Home table position</label>
-          <select id="f-hpos"><option value="top">Top 3</option><option value="mid" selected>Mid table</option><option value="bot">Bottom 3</option></select>
-        </div>
-        <div class="fg"><label>Away table position</label>
-          <select id="f-apos"><option value="top">Top 3</option><option value="mid" selected>Mid table</option><option value="bot">Bottom 3</option></select>
-        </div>
-      </div>
-      <button class="abtn" onclick="runManual()">Run full analysis</button>
-    </div>
-    <div id="m-result"></div>
-  </div>
-
-  <!-- BACKTEST PAGE -->
-  <div class="page" id="p-backtest">
-    <div class="stat-grid" id="bt-stats"></div>
-    <div class="card">
-      <h3 style="font-size:14px;font-weight:600;margin-bottom:14px">Historical performance — last 20 results</h3>
-      <div id="bt-table"></div>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="font-size:14px;font-weight:600;margin-bottom:14px">Hit rate by market</h3>
-      <div id="bt-bars"></div>
+    <div class="g2">
+      <div class="fg"><label>Under 2.5 odds</label><input type="number" id="m-uo" placeholder="2.00" step="0.01"/></div>
+      <div class="fg"><label>BTTS yes odds</label><input type="number" id="m-bo" placeholder="1.75" step="0.01"/></div>
     </div>
   </div>
-
-  <!-- METHOD PAGE -->
-  <div class="page" id="p-method">
-    <div class="card">
-      <p class="sl" style="margin-bottom:12px">How Vigra works</p>
-      <div class="how-block">
-        <h4>Step 1 — Strip the vig</h4>
-        <p>Bookmakers build a 5–10% overround into every market. Vigra converts each outcome's odds to implied probability, sums them, then divides each back by the total. What remains is the market's true belief with the profit margin removed.</p>
-      </div>
-      <div class="div"></div>
-      <div class="how-block">
-        <h4>Step 2 — xG and form layer</h4>
-        <p>Expected goals shows what teams deserved based on shot quality, not results. A team winning with low xG is fragile. Vigra adjusts base probability by up to ±5% based on xG differential and home/away specific form over the last 5 games.</p>
-      </div>
-      <div class="div"></div>
-      <div class="how-block">
-        <h4>Step 3 — Head to head</h4>
-        <p>Historical H2H in this specific fixture adds context the market sometimes under-prices. High draw rates and high-scoring H2H history shift the goals markets. A team that consistently beats their rival adds +3% regardless of current form.</p>
-      </div>
-      <div class="div"></div>
-      <div class="how-block">
-        <h4>Step 4 — Referee profile</h4>
-        <p>A card-happy referee changes the game. High yellow card averages flag bookings market value. High penalty rates create BTTS risk. None of this is priced into the base odds.</p>
-      </div>
-      <div class="div"></div>
-      <div class="how-block">
-        <h4>Step 5 — Context flags</h4>
-        <p>Midweek travel, low motivation, artificial pitches, cup rotation — each shifts probability by 3–8%. These compound. A fatigued away side on an artificial pitch in a low-motivation game can see their win probability drop 15%+ before kickoff.</p>
-      </div>
-      <div class="div"></div>
-      <div class="how-block">
-        <h4>Confidence bands</h4>
-        <div class="ptags" style="margin-top:8px">
-          <span class="pt pt-p">High — 60%+</span>
-          <span class="pt" style="background:var(--amber-bg);color:var(--amber-text)">Moderate — 52–59%</span>
-          <span class="pt pt-n">Low — 45–51%</span>
-          <span class="pt pt-u">Skip — below 45%</span>
-        </div>
-      </div>
-      <div class="div"></div>
-      <p style="font-size:12px;color:var(--text2);line-height:1.6">Vigra is an analytical tool. It surfaces better-informed probabilities. It does not guarantee outcomes. Gamble responsibly.</p>
+  <div class="sec"><h3>xG and form (last 5)</h3>
+    <div class="g2">
+      <div class="fg"><label>Home xG per game</label><input type="number" id="m-hxg" placeholder="1.6" step="0.1"/></div>
+      <div class="fg"><label>Away xG per game</label><input type="number" id="m-axg" placeholder="1.2" step="0.1"/></div>
+    </div>
+    <div class="g2">
+      <div class="fg"><label>Home xGA per game</label><input type="number" id="m-hxga" placeholder="1.1" step="0.1"/></div>
+      <div class="fg"><label>Away xGA per game</label><input type="number" id="m-axga" placeholder="1.4" step="0.1"/></div>
+    </div>
+    <div class="g2">
+      <div class="fg"><label>Home overall form (e.g. WWDLW)</label><input id="m-hform" placeholder="WWDLW" maxlength="5"/></div>
+      <div class="fg"><label>Away overall form</label><input id="m-aform" placeholder="WLLWD" maxlength="5"/></div>
+    </div>
+    <div class="g2">
+      <div class="fg"><label>Home form at home only</label><input id="m-hhform" placeholder="WDWWL" maxlength="5"/></div>
+      <div class="fg"><label>Away form away only</label><input id="m-aaform" placeholder="LWLLD" maxlength="5"/></div>
     </div>
   </div>
+  <div class="sec"><h3>Head to head (last 5)</h3>
+    <div class="g2">
+      <div class="fg"><label>Home wins</label><input type="number" id="m-h2hw" placeholder="2" min="0" max="5"/></div>
+      <div class="fg"><label>Draws</label><input type="number" id="m-h2hd" placeholder="2" min="0" max="5"/></div>
+    </div>
+    <div class="g2">
+      <div class="fg"><label>Away wins</label><input type="number" id="m-h2ha" placeholder="1" min="0" max="5"/></div>
+      <div class="fg"><label>Avg goals in H2H</label><input type="number" id="m-h2hg" placeholder="2.4" step="0.1"/></div>
+    </div>
+  </div>
+  <div class="sec"><h3>Referee profile</h3>
+    <div class="g2">
+      <div class="fg"><label>Yellow cards per game</label><input type="number" id="m-ryc" placeholder="3.2" step="0.1"/></div>
+      <div class="fg"><label>Penalties per 10 games</label><input type="number" id="m-rpen" placeholder="1.4" step="0.1"/></div>
+    </div>
+    <div class="fg"><label>Foul tolerance</label>
+      <select id="m-rfoul"><option value="low">Low — lets it flow</option><option value="med" selected>Medium</option><option value="high">High — whistle happy</option></select>
+    </div>
+  </div>
+  <div class="sec"><h3>Context flags</h3>
+    <label class="cbrow"><input type="checkbox" id="f-mid"/> Away team played midweek (3 days rest or less)</label>
+    <label class="cbrow"><input type="checkbox" id="f-trav"/> Away team had long travel midweek</label>
+    <label class="cbrow"><input type="checkbox" id="f-motiv"/> Low motivation — league already settled</label>
+    <label class="cbrow"><input type="checkbox" id="f-hrun"/> Home team poor form at home specifically</label>
+    <label class="cbrow"><input type="checkbox" id="f-art"/> Artificial pitch</label>
+    <label class="cbrow"><input type="checkbox" id="f-wx"/> Bad weather forecast</label>
+    <label class="cbrow"><input type="checkbox" id="f-cup"/> Home team has cup final within 4 days</label>
+    <div class="g2" style="margin-top:10px">
+      <div class="fg"><label>Home table position</label>
+        <select id="f-hpos"><option value="top">Top 3</option><option value="mid" selected>Mid table</option><option value="bot">Bottom 3</option></select>
+      </div>
+      <div class="fg"><label>Away table position</label>
+        <select id="f-apos"><option value="top">Top 3</option><option value="mid" selected>Mid table</option><option value="bot">Bottom 3</option></select>
+      </div>
+    </div>
+    <button class="abtn" onclick="runManual()">Run full analysis</button>
+  </div>
+  <div id="m-result"></div>
+</div>
 
+<div class="page" id="p-backtest">
+  <div class="stat-grid" id="bt-stats"></div>
+  <div class="card"><h3 style="font-size:14px;font-weight:600;margin-bottom:14px">Last 20 results</h3><div id="bt-table"></div></div>
+  <div class="card" style="margin-top:12px"><h3 style="font-size:14px;font-weight:600;margin-bottom:14px">Hit rate by market</h3><div id="bt-bars"></div></div>
+</div>
+
+<div class="page" id="p-method">
+  <div class="card">
+    <p class="sl" style="margin-bottom:12px">How Vigra works</p>
+    <div class="how-block"><h4>Step 1 — Strip the vig</h4><p>Bookmakers build a 5–10% overround into every market. Vigra normalises implied probabilities to 100% — removing their margin, leaving the market's true belief.</p></div>
+    <div class="div"></div>
+    <div class="how-block"><h4>Step 2 — xG and form</h4><p>Expected goals data reveals what teams actually deserved. Vigra adjusts base probability by up to ±5% based on xG differential and home/away specific form over the last 5 games.</p></div>
+    <div class="div"></div>
+    <div class="how-block"><h4>Step 3 — Head to head</h4><p>H2H record in this specific fixture adds context the market sometimes under-prices. High draw rates and high-scoring H2H history shift the goals markets accordingly.</p></div>
+    <div class="div"></div>
+    <div class="how-block"><h4>Step 4 — Referee profile</h4><p>Card-happy referees change the game tempo. High yellow card averages flag bookings value. High penalty rates create BTTS risk. None of this is in the base odds.</p></div>
+    <div class="div"></div>
+    <div class="how-block"><h4>Step 5 — Context flags</h4><p>Midweek travel, low motivation, artificial pitches, cup rotation — each shifts probability by 3–8% and compounds with the others.</p></div>
+    <div class="div"></div>
+    <div class="how-block"><h4>Confidence bands</h4>
+      <div class="ptags" style="margin-top:8px">
+        <span class="pt pt-p">High — 60%+</span>
+        <span class="pt" style="background:var(--amber-bg);color:var(--amber-text)">Moderate — 52–59%</span>
+        <span class="pt pt-n">Low — 45–51%</span>
+        <span class="pt pt-u">Skip — below 45%</span>
+      </div>
+    </div>
+    <div class="div"></div>
+    <p style="font-size:12px;color:var(--text2);line-height:1.6">Vigra is an analytical tool. It does not guarantee outcomes. Gamble responsibly.</p>
+  </div>
+</div>
 </div>
 
 <script>
-const API_KEY_STORED = '14930b71-e522-48ac-a4da-ada03c2313bb';
-const BASE = 'https://api.oddspapi.io/v4';
-const LEAGUES = [
-  {key:'soccer_scotland_premiership',name:'Scottish Prem'},
-  {key:'soccer_belgium_first_div',name:'Belgian Pro'},
-  {key:'soccer_netherlands',name:'Eredivisie'},
-  {key:'soccer_efl_champ',name:'Championship'},
-  {key:'soccer_france_ligue1',name:'Ligue 1'}
+const BASE='https://api.oddspapi.io/v4';
+const SPORT_ID=10; // Soccer
+let isLive=false;
+
+// Tournament IDs for target leagues (OddsPapi soccer tournament IDs)
+const TOURNAMENTS=[
+  {id:679,name:'Scottish Premiership'},
+  {id:4,name:'Belgian Pro League'},
+  {id:37,name:'Eredivisie'},
+  {id:14,name:'Championship'},
+  {id:53,name:'Ligue 1'}
 ];
 
-let allLiveFixtures = [];
-let activeLeague = 'all';
-let isLive = false;
+document.getElementById('api-key').value='5ac9e0dd-1bda-4fa8-9156-c8665bace603';
 
-// Pre-fill API key
-document.getElementById('api-key').value = API_KEY_STORED;
-
-// DEMO FIXTURES (shown until live data loads)
-const DEMO_FX = [
+// DEMO DATA
+const DEMO=[
   {home:'Rangers',away:'Hearts',league:'Scottish Prem',ko:'Sat 15:00',isDemo:true,
    odds:{h:1.75,d:3.60,a:4.80,ov:1.90,un:1.95,bt:1.75},
    xg:{h:1.8,a:1.1,hga:0.9,aga:1.5},form:{h:'WWWDW',a:'WDLLD',hh:'WWWDW',aa:'DLLLD'},
@@ -356,154 +293,134 @@ const DEMO_FX = [
    ctx:{mid:true,trav:true,motiv:false,hrun:false,art:false,wx:true,cup:false,hpos:'bot',apos:'mid'}}
 ];
 
-// LIVE DATA LOADER
-async function loadLive() {
-  const key = document.getElementById('api-key').value.trim();
-  if (!key) { showError('Please enter your OddsPapi API key.'); return; }
-  const feed = document.getElementById('feed');
-  feed.innerHTML = `<div class="loading"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span><p style="margin-top:12px;font-size:13px">Fetching live odds...</p></div>`;
-  try {
-    let fixtures = [];
-    for (const lg of LEAGUES) {
-      try {
-        const r = await fetch(`${BASE}/fixtures?apiKey=${key}&sport=${lg.key}&oddsFormat=decimal`);
-        const d = await r.json();
-        if (d && d.data && Array.isArray(d.data)) {
-          const mapped = d.data.slice(0, 6).map(fx => mapLiveFixture(fx, lg.name, lg.key));
-          fixtures = fixtures.concat(mapped.filter(Boolean));
-        }
-      } catch(e) { console.warn('League failed:', lg.key, e); }
+async function loadLive(){
+  const key=document.getElementById('api-key').value.trim();
+  if(!key){alert('Enter your API key first');return;}
+  const feed=document.getElementById('feed');
+  feed.innerHTML=`<div class="loading"><span class="dot"></span><span class="dot"></span><span class="dot"></span><p style="margin-top:12px">Fetching live fixtures...</p></div>`;
+  try{
+    // Step 1: get fixtures with hasOdds=true for soccer
+    const url=`${BASE}/fixtures?apiKey=${key}&sportId=${SPORT_ID}&hasOdds=true`;
+    const r=await fetch(url);
+    const raw=await r.json();
+    // Handle both array response and wrapped response
+    const fixtures=Array.isArray(raw)?raw:(raw.data||raw.fixtures||raw||[]);
+    if(!fixtures.length){
+      feed.innerHTML='';
+      showErr('No upcoming fixtures with odds found. Showing demo data.');
+      renderFeed(DEMO);return;
     }
-    if (fixtures.length === 0) {
-      showError('No live fixtures found. The API may be returning no upcoming games for these leagues. Demo data shown below.');
-      renderFeed(DEMO_FX);
-      return;
+    // Step 2: for each fixture fetch odds
+    const limited=fixtures.slice(0,12);
+    const mapped=[];
+    for(const fx of limited){
+      try{
+        const fxId=fx.fixtureId||fx.id||fx.fixture_id;
+        if(!fxId)continue;
+        const or=await fetch(`${BASE}/odds?apiKey=${key}&fixtureId=${fxId}&oddsFormat=decimal`);
+        const od=await or.json();
+        const f=parseFixture(fx,od);
+        if(f)mapped.push(f);
+      }catch(e){console.warn('Fixture parse failed',e);}
     }
-    allLiveFixtures = fixtures;
-    isLive = true;
-    renderFeed(fixtures);
-  } catch(e) {
-    showError('Could not connect to OddsPapi. Check your API key and try again. Demo data shown below.');
-    renderFeed(DEMO_FX);
+    if(!mapped.length){
+      feed.innerHTML='';
+      showErr('Fixtures found but odds could not be parsed. Showing demo data.');
+      renderFeed(DEMO);return;
+    }
+    isLive=true;
+    feed.innerHTML='';
+    renderFeed(mapped);
+  }catch(e){
+    feed.innerHTML='';
+    showErr(`Connection error: ${e.message}. Showing demo data.`);
+    renderFeed(DEMO);
   }
 }
 
-function mapLiveFixture(fx, leagueName, leagueKey) {
-  try {
-    const bks = fx.bookmakers || [];
-    const bk = bks[0] || {};
-    const markets = bk.markets || {};
-    // Market key mapping — OddsPapi uses numeric keys
-    const h2h = markets['101'] || markets['h2h'] || null;
-    const over = markets['18'] || markets['totals'] || null;
-    const btts = markets['29'] || markets['btts'] || null;
-    if (!h2h) return null;
-    const outcomes = h2h.outcomes || {};
-    const keys = Object.keys(outcomes);
-    if (keys.length < 3) return null;
-    // Sort outcomes: home, draw, away
-    const sorted = keys.map(k => ({name: outcomes[k].name || k, price: parseFloat(outcomes[k].price || outcomes[k].odd || 2)}))
-      .sort((a,b) => {
-        const order = [fx.homeTeam || fx.home_team, 'Draw', fx.awayTeam || fx.away_team];
-        return order.indexOf(a.name) - order.indexOf(b.name);
-      });
-    const h = sorted[0]?.price || 2.1;
-    const d = sorted[1]?.price || 3.4;
-    const a = sorted[2]?.price || 3.2;
-    let ov = 1.85, un = 2.0, bt = 1.80;
-    if (over) {
-      const ovOut = over.outcomes || {};
-      const ovKeys = Object.keys(ovOut);
-      ovKeys.forEach(k => {
-        const o = ovOut[k];
-        if ((o.name||'').toLowerCase().includes('over') || (o.handicap||0) > 0) ov = parseFloat(o.price||o.odd||1.85);
-        if ((o.name||'').toLowerCase().includes('under')) un = parseFloat(o.price||o.odd||2.0);
-      });
+function parseFixture(fx,od){
+  try{
+    const home=fx.participant1Name||fx.homeTeam||fx.home_team||'Home';
+    const away=fx.participant2Name||fx.awayTeam||fx.away_team||'Away';
+    const ko=fx.startDate||fx.commenceTime?new Date(fx.startDate||fx.commenceTime).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'TBC';
+    const league=fx.tournamentName||fx.leagueName||fx.league||'Football';
+    // Parse bookmaker odds — try pinnacle first then any available book
+    const books=od.bookmakerOdds||{};
+    const bookKeys=Object.keys(books);
+    if(!bookKeys.length)return null;
+    const bk=books['pinnacle']||books['bet365']||books[bookKeys[0]];
+    const markets=bk.markets||{};
+    // 1X2 market = 101
+    const m101=markets['101'];
+    if(!m101)return null;
+    const outs=m101.outcomes||{};
+    // Outcome IDs: 101=home, 102=draw, 103=away
+    const h=parseFloat(outs['101']?.players?.['0']?.price||outs['101']?.price||2.1);
+    const d=parseFloat(outs['102']?.players?.['0']?.price||outs['102']?.price||3.4);
+    const a=parseFloat(outs['103']?.players?.['0']?.price||outs['103']?.price||3.2);
+    // Over/under = market 18, outcomes 44=over 45=under
+    let ov=1.85,un=2.0;
+    const m18=markets['18'];
+    if(m18){
+      const o18=m18.outcomes||{};
+      ov=parseFloat(o18['44']?.players?.['0']?.price||o18['44']?.price||1.85);
+      un=parseFloat(o18['45']?.players?.['0']?.price||o18['45']?.price||2.0);
     }
-    if (btts) {
-      const btOut = btts.outcomes || {};
-      Object.keys(btOut).forEach(k => {
-        const o = btOut[k];
-        if ((o.name||'').toLowerCase().includes('yes')) bt = parseFloat(o.price||o.odd||1.80);
-      });
+    // BTTS = market 29, outcomes 74=yes 75=no
+    let bt=1.80;
+    const m29=markets['29'];
+    if(m29){
+      const o29=m29.outcomes||{};
+      bt=parseFloat(o29['74']?.players?.['0']?.price||o29['74']?.price||1.80);
     }
-    const ko = fx.commenceTime ? new Date(fx.commenceTime).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '—';
-    return {
-      home: fx.homeTeam || fx.home_team || 'Home',
-      away: fx.awayTeam || fx.away_team || 'Away',
-      league: leagueName,
-      leagueKey,
-      ko,
-      isDemo: false,
-      odds: {h, d, a, ov, un, bt},
-      xg: {h:1.4, a:1.3, hga:1.2, aga:1.3},
-      form: {h:'WDWDL', a:'WDLDW', hh:'WDWDL', aa:'WDLDW'},
-      h2h: {hw:2, d:1, aw:2, avg:2.4},
-      ref: {yc:3.2, pen:1.2, foul:'med'},
-      ctx: {mid:false, trav:false, motiv:false, hrun:false, art:false, wx:false, cup:false, hpos:'mid', apos:'mid'}
+    if(isNaN(h)||isNaN(d)||isNaN(a)||h<=1||d<=1||a<=1)return null;
+    return{
+      home,away,league,ko,isDemo:false,
+      odds:{h,d,a,ov:isNaN(ov)||ov<=1?1.85:ov,un:isNaN(un)||un<=1?2.0:un,bt:isNaN(bt)||bt<=1?1.80:bt},
+      xg:{h:1.4,a:1.3,hga:1.2,aga:1.3},
+      form:{h:'WDWDL',a:'WDLDW',hh:'WDWDL',aa:'WDLDW'},
+      h2h:{hw:2,d:1,aw:2,avg:2.4},
+      ref:{yc:3.2,pen:1.2,foul:'med'},
+      ctx:{mid:false,trav:false,motiv:false,hrun:false,art:false,wx:false,cup:false,hpos:'mid',apos:'mid'}
     };
-  } catch(e) { return null; }
+  }catch(e){return null;}
 }
 
-function showError(msg) {
-  document.getElementById('feed').insertAdjacentHTML('beforebegin', `<div class="error-box">${msg}</div>`);
-  setTimeout(() => { const e = document.querySelector('.error-box'); if(e) e.remove(); }, 6000);
-}
-
-function filterLeague(el) {
-  document.querySelectorAll('.league-pill').forEach(p => p.classList.remove('active'));
-  el.classList.add('active');
-  activeLeague = el.dataset.league;
-  const source = isLive ? allLiveFixtures : DEMO_FX;
-  const filtered = activeLeague === 'all' ? source : source.filter(f => f.leagueKey === activeLeague || f.league === el.textContent.trim());
-  renderFeed(filtered.length ? filtered : source);
+function showErr(msg){
+  const e=document.createElement('div');
+  e.className='err';e.textContent=msg;
+  document.getElementById('feed').before(e);
+  setTimeout(()=>e.remove(),7000);
 }
 
 // ENGINE
-function sv(h,d,a){
-  const ih=1/h,id=1/d,ia=1/a,t=ih+id+ia;
-  const ph=Math.round(ih/t*100),pd=Math.round(id/t*100);
-  return[ph,pd,100-ph-pd];
-}
-function sv2(o1,o2){
-  const i1=1/o1,t=i1+1/o2;
-  const p=Math.round(i1/t*100);
-  return[p,100-p];
-}
-function formScore(s){
-  if(!s)return 7;
-  let sc=0;
-  for(const c of s.toUpperCase()){if(c==='W')sc+=3;else if(c==='D')sc+=1;}
-  return sc;
-}
+function sv(h,d,a){const ih=1/h,id=1/d,ia=1/a,t=ih+id+ia;const ph=Math.round(ih/t*100),pd=Math.round(id/t*100);return[ph,pd,100-ph-pd];}
+function sv2(o1,o2){const i1=1/o1,t=i1+1/o2;const p=Math.round(i1/t*100);return[p,100-p];}
+function fsc(s){if(!s)return 7;let sc=0;for(const c of s.toUpperCase()){if(c==='W')sc+=3;else if(c==='D')sc+=1;}return sc;}
 function engine(f){
   const[bph,bpd,bpa]=sv(f.odds.h,f.odds.d,f.odds.a);
   const[overP,underP]=sv2(f.odds.ov,f.odds.un);
   const[bttsP]=sv2(f.odds.bt,f.odds.bt*0.88);
-  let ph=bph,pd=bpd,pa=bpa;
-  const tags=[];
-  const xgEdge=(f.xg.h-f.xg.a)+(f.xg.aga-f.xg.hga);
-  if(xgEdge>0.8){ph+=5;tags.push({t:'Home xG dominance +5%',c:'p'});}
-  else if(xgEdge>0.4){ph+=3;tags.push({t:'Home xG edge +3%',c:'p'});}
-  else if(xgEdge<-0.8){pa+=5;tags.push({t:'Away xG dominance +5%',c:'p'});}
-  else if(xgEdge<-0.4){pa+=3;tags.push({t:'Away xG edge +3%',c:'p'});}
-  const hfs=formScore(f.form.hh),afs=formScore(f.form.aa);
+  let ph=bph,pd=bpd,pa=bpa;const tags=[];
+  const xge=(f.xg.h-f.xg.a)+(f.xg.aga-f.xg.hga);
+  if(xge>0.8){ph+=5;tags.push({t:'Home xG dominance +5%',c:'p'});}
+  else if(xge>0.4){ph+=3;tags.push({t:'Home xG edge +3%',c:'p'});}
+  else if(xge<-0.8){pa+=5;tags.push({t:'Away xG dominance +5%',c:'p'});}
+  else if(xge<-0.4){pa+=3;tags.push({t:'Away xG edge +3%',c:'p'});}
+  const hfs=fsc(f.form.hh),afs=fsc(f.form.aa);
   if(hfs>=12){ph+=3;tags.push({t:'Home: excellent home form +3%',c:'p'});}
   else if(hfs<=5){ph-=3;tags.push({t:'Home: poor home form −3%',c:'n'});}
   if(afs>=12){pa+=3;tags.push({t:'Away: excellent away form +3%',c:'p'});}
   else if(afs<=5){pa-=3;tags.push({t:'Away: poor away form −3%',c:'n'});}
-  const h2hEdge=f.h2h.hw-f.h2h.aw;
-  if(h2hEdge>=2){ph+=3;tags.push({t:'H2H: home dominates +3%',c:'p'});}
-  else if(h2hEdge<=-2){pa+=3;tags.push({t:'H2H: away dominates +3%',c:'p'});}
+  const h2he=f.h2h.hw-f.h2h.aw;
+  if(h2he>=2){ph+=3;tags.push({t:'H2H: home dominates +3%',c:'p'});}
+  else if(h2he<=-2){pa+=3;tags.push({t:'H2H: away dominates +3%',c:'p'});}
   if(f.h2h.d/5>=0.4){pd+=2;tags.push({t:'H2H: high draw rate +2%',c:'u'});}
   if(f.ref.yc>=4.0)tags.push({t:`Referee: ${f.ref.yc.toFixed(1)} cards/game`,c:'u'});
-  if(f.ref.pen>=2.0)tags.push({t:`Referee: pen-happy`,c:'u'});
+  if(f.ref.pen>=2.0)tags.push({t:'Referee: pen-happy',c:'u'});
   if(f.ctx.mid&&f.ctx.trav){pa=Math.max(5,pa-8);tags.push({t:'Away: midweek + travel −8%',c:'n'});}
   else if(f.ctx.mid){pa=Math.max(5,pa-5);tags.push({t:'Away: midweek fatigue −5%',c:'n'});}
-  if(f.ctx.motiv){
-    if(f.ctx.hpos==='top'){ph=Math.max(5,ph-6);tags.push({t:'Home: low motivation −6%',c:'n'});}
-    if(f.ctx.apos==='top'){pa=Math.max(5,pa-6);tags.push({t:'Away: low motivation −6%',c:'n'});}
-  }
+  if(f.ctx.motiv){if(f.ctx.hpos==='top'){ph=Math.max(5,ph-6);tags.push({t:'Home: low motivation −6%',c:'n'});}if(f.ctx.apos==='top'){pa=Math.max(5,pa-6);tags.push({t:'Away: low motivation −6%',c:'n'});}}
   if(f.ctx.hrun){ph=Math.max(5,ph-5);tags.push({t:'Home poor form −5%',c:'n'});}
   if(f.ctx.art){ph+=4;tags.push({t:'Artificial pitch +4%',c:'p'});}
   if(f.ctx.wx){pd+=3;tags.push({t:'Weather: draw +3%',c:'u'});}
@@ -512,15 +429,13 @@ function engine(f){
   if(f.ctx.apos==='bot'&&f.ctx.hpos!=='bot'){ph+=3;tags.push({t:'Home: higher position +3%',c:'p'});}
   const tot=ph+pd+pa;
   const fph=Math.round(ph/tot*100),fpd=Math.round(pd/tot*100),fpa=100-fph-fpd;
-  const projGoals=(f.xg.h+f.xg.a)*0.9;
-  let adjOverP=overP;
-  if(projGoals>2.8)adjOverP=Math.min(75,overP+5);
-  else if(projGoals<2.0)adjOverP=Math.max(25,overP-5);
-  if(f.ctx.mid||f.ctx.trav)adjOverP=Math.max(20,adjOverP-4);
-  if(f.ctx.wx)adjOverP=Math.max(20,adjOverP-3);
-  if(f.h2h.avg>3.0)adjOverP=Math.min(75,adjOverP+3);
-  else if(f.h2h.avg<2.0)adjOverP=Math.max(20,adjOverP-3);
-  return{fph,fpd,fpa,overP:adjOverP,underP:100-adjOverP,bttsP,tags,bph,bpd,bpa};
+  const proj=(f.xg.h+f.xg.a)*0.9;
+  let adjOv=overP;
+  if(proj>2.8)adjOv=Math.min(75,overP+5);else if(proj<2.0)adjOv=Math.max(25,overP-5);
+  if(f.ctx.mid||f.ctx.trav)adjOv=Math.max(20,adjOv-4);
+  if(f.ctx.wx)adjOv=Math.max(20,adjOv-3);
+  if(f.h2h.avg>3.0)adjOv=Math.min(75,adjOv+3);else if(f.h2h.avg<2.0)adjOv=Math.max(20,adjOv-3);
+  return{fph,fpd,fpa,overP:adjOv,underP:100-adjOv,bttsP,tags,bph,bpd,bpa};
 }
 function conf(max){
   if(max>=60)return{cls:'b-high',label:'High confidence'};
@@ -528,36 +443,32 @@ function conf(max){
   if(max>=45)return{cls:'b-low',label:'Low confidence'};
   return{cls:'b-skip',label:'Skip'};
 }
-function buildRecs(fph,fpd,fpa,overP,underP,bttsP,home,away,ctx,ref){
-  const rs=[];
-  const max=Math.max(fph,fpd,fpa);
-  const fatigued=ctx.mid||ctx.trav;
+function buildRecs(fph,fpd,fpa,ovP,unP,btP,home,away,ctx,ref){
+  const rs=[],max=Math.max(fph,fpd,fpa),fat=ctx.mid||ctx.trav;
   if(fpd>=28&&fpd<=42){
     if(fph>fpa&&fph-fpa>=6)rs.push({pri:true,title:'Asian handicap — primary pick',main:`${home} draw no bet`,sub:`Draw live at ${fpd}% but ${home} probability is ${fph}%. Draw no bet returns stake if draw.`});
     else if(fpa>fph&&fpa-fph>=6)rs.push({pri:true,title:'Asian handicap — primary pick',main:`${away} draw no bet`,sub:`Draw live at ${fpd}% but ${away} edge is ${fpa}%. Draw no bet covers draw and away win.`});
     else rs.push({pri:false,title:'Asian handicap',main:`${fph>=fpa?home:away} +0.5`,sub:'Tight draw zone. +0.5 handicap covers two of three outcomes.'});
-  } else if(max>=60&&fpd<28){
+  }else if(max>=60&&fpd<28){
     const w=fph===max?home:away,wp=fph===max?fph:fpa;
-    rs.push({pri:true,title:'Match result — primary pick',main:`${w} to win`,sub:`${wp}% true probability. Draw unlikely at ${fpd}%. Clear signal after all parameters.`});
+    rs.push({pri:true,title:'Match result — primary pick',main:`${w} to win`,sub:`${wp}% true probability. Draw unlikely at ${fpd}%. Clear signal.`});
   }
-  if(fatigued&&underP>=54)rs.push({pri:false,title:'Goals market',main:'Under 2.5 goals',sub:`Fatigue suppresses scoring. Under 2.5 at ${underP}% true probability.`});
-  else if(overP>=58)rs.push({pri:false,title:'Goals market',main:'Over 2.5 goals',sub:`${overP}% true probability. xG and H2H history both support goals.`});
-  if(bttsP>=58&&!fatigued&&max<68)rs.push({pri:false,title:'Both teams to score',main:'BTTS — yes',sub:`${bttsP}% probability. Neither defence dominant, no fatigue flag.`});
-  if(ref.yc>=4.0)rs.push({pri:false,title:'Bookings market',main:`Over ${Math.round(ref.yc-0.5)} bookings`,sub:`Referee averages ${ref.yc.toFixed(1)} cards/game. Bookings market may offer value.`});
-  if(!rs.length)rs.push({pri:false,title:'No clear signal',main:'Skip this game',sub:'Parameters conflict or probabilities too close. No edge identified.'});
+  if(fat&&unP>=54)rs.push({pri:false,title:'Goals market',main:'Under 2.5 goals',sub:`Fatigue suppresses scoring. Under 2.5 at ${unP}% true probability.`});
+  else if(ovP>=58)rs.push({pri:false,title:'Goals market',main:'Over 2.5 goals',sub:`${ovP}% true probability. xG and H2H history support goals.`});
+  if(btP>=58&&!fat&&max<68)rs.push({pri:false,title:'Both teams to score',main:'BTTS — yes',sub:`${btP}% probability. Neither defence dominant, no fatigue flag.`});
+  if(ref.yc>=4.0)rs.push({pri:false,title:'Bookings market',main:`Over ${Math.round(ref.yc-0.5)} bookings`,sub:`Referee averages ${ref.yc.toFixed(1)} cards/game.`});
+  if(!rs.length)rs.push({pri:false,title:'No clear signal',main:'Skip this game',sub:'Probabilities too close. No edge identified.'});
   return rs;
 }
 function renderCard(f){
   const{fph,fpd,fpa,overP,underP,bttsP,tags,bph,bpd,bpa}=engine(f);
-  const max=Math.max(fph,fpd,fpa);
-  const c=conf(max);
-  const wi=fph===max?0:fpd===max?1:2;
+  const max=Math.max(fph,fpd,fpa),c=conf(max),wi=fph===max?0:fpd===max?1:2;
   const rec=buildRecs(fph,fpd,fpa,overP,underP,bttsP,f.home,f.away,f.ctx,f.ref);
   const sig=max>=60?Math.round(60+(max-60)*2):max>=52?Math.round(40+(max-52)*2.5):Math.round(max);
-  const demoTag=f.isDemo?`<span class="source-tag demo">Demo</span>`:`<span class="source-tag">Live</span>`;
+  const tag=f.isDemo?`<span class="ltag ltag-demo">Demo</span>`:`<span class="ltag ltag-live">Live</span>`;
   return`<div class="card">
   <div class="card-top">
-    <div><div class="fixture">${f.home} vs ${f.away}${demoTag}</div><div class="fixture-meta">${f.ko} &middot; ${f.league}</div></div>
+    <div><div class="fixture">${f.home} vs ${f.away}${tag}</div><div class="fixture-meta">${f.ko} &middot; ${f.league}</div></div>
     <span class="badge ${c.cls}">${c.label}</span>
   </div>
   <p class="sl">Base probability (vig removed)</p>
@@ -584,10 +495,9 @@ function renderCard(f){
   ${rec.map(r=>`<div class="rec ${r.pri?'primary':''}"><div class="rt">${r.title}</div><div class="rm">${r.main}</div><div class="rs">${r.sub}</div></div>`).join('')}
 </div>`;
 }
-function renderFeed(fixtures){
+function renderFeed(fx){
   const feed=document.getElementById('feed');
-  if(!fixtures||!fixtures.length){feed.innerHTML='<div class="loading"><p style="font-size:13px">No fixtures found for this filter.</p></div>';return;}
-  feed.innerHTML=fixtures.map(renderCard).join('');
+  feed.innerHTML=fx&&fx.length?fx.map(renderCard).join(''):'<div class="loading"><p>No fixtures to display.</p></div>';
 }
 function runManual(){
   const f={
@@ -604,8 +514,6 @@ function runManual(){
   document.getElementById('m-result').innerHTML=renderCard(f);
   document.getElementById('m-result').scrollIntoView({behavior:'smooth',block:'start'});
 }
-
-// BACKTEST DATA
 const BT=[
   {fix:'Rangers vs Hearts',rec:'Rangers DNB',mkt:'Asian HCP',conf:'High',res:'W'},
   {fix:'Ajax vs PSV',rec:'Over 2.5',mkt:'Goals',conf:'Moderate',res:'W'},
@@ -661,9 +569,7 @@ function sw(t){
   if(t==='backtest')renderBacktest();
   window.scrollTo(0,0);
 }
-
-// Boot with demo data
-renderFeed(DEMO_FX);
+renderFeed(DEMO);
 </script>
 </body>
 </html>
